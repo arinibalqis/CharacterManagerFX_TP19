@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unpri.charactermanager.view.CharacterController"
+            prefWidth="900" prefHeight="680"
+            style="-fx-background-color: #fffffa;">
+
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #2c727c;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="CHARACTER MANAGER v0.8"
+                   style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label fx:id="headerLabel" text="0 dari 0"
+                   style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="14">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Tambah Karakter"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="nameField"
+                           promptText="Nama maksimal 20 karakter"
+                           prefWidth="210"
+                           onKeyPressed="#handleNameKey"/>
+                <Label fx:id="nameCounter" text="0/20"/>
+                <ComboBox fx:id="roleCombo" promptText="Pilih Role" prefWidth="130"/>
+                <Spinner fx:id="levelSpinner" prefWidth="90"/>
+                <Button fx:id="saveButton" text="Simpan"
+                        onAction="#handleSave" disable="true"/>
+                <Button fx:id="deleteButton" text="Hapus"
+                        onAction="#handleDelete" disable="true"
+                        style="-fx-background-color: #c94c4c; -fx-text-fill: white;"/>
+            </HBox>
+
+            <Label fx:id="errorLabel" text=""
+                   style="-fx-text-fill: #c94c4c;"/>
+
+            <Label text="Filter Karakter"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <HBox spacing="10">
+                <ComboBox fx:id="filterCombo" prefWidth="180"
+                          onAction="#handleFilter"/>
+                <Button text="Tampilkan Semua" onAction="#handleShowAll"/>
+            </HBox>
+
+            <Label text="Daftar Karakter"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <FlowPane fx:id="characterContainer" hgap="12" vgap="12"
+                      prefWrapLength="800"/>
+
+            <Label text="Detail Karakter"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label fx:id="detailLabel"
+                   text="Belum ada karakter yang dipilih."
+                   wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>
